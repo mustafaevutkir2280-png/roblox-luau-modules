@@ -21,6 +21,25 @@ inv:addItem("Sword", 1)
 print(inv:getItems())
 ```
 
+## Timer
+
+A Heartbeat-based countdown timer with full lifecycle control.
+
+```lua
+local Timer = require(game.ServerScriptService.Modules.Timer)
+
+-- one-shot timer
+local t = Timer.new(5, function() print("Done!") end)
+
+-- looping timer
+local loop = Timer.new(1, function() print("tick") end, { loop = true })
+loop:stop()
+loop:resume()
+loop:destroy()
+```
+
+**API:** `new(duration, callback, config)`, `start`, `stop`, `pause`, `resume`, `reset`, `restart`, `getElapsed`, `getRemaining`, `isRunning`, `isCompleted`, `destroy`
+
 ## Contributing
 
 Pull requests welcome. Add your module under src/ and open a PR.
